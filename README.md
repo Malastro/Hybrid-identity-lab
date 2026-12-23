@@ -10,7 +10,7 @@
 ## 1. Descripción del proyecto
 Tras asumir la presidencia de la comunidad con mano de hierro, Antonio Recio descubre que la gestión de vecinos, empleados de Mariscos Recio y personal de mantenimiento se lleva en notas adhesivas pegadas en la garita de Coque y servilletas del Max & Henry. Ante este descontrol operativo —y con las sospechas permanentes sobre las actividades del moroso del 2º C—, la junta directiva aprueba la modernización urgente de la infraestructura tecnológica mediante la centralización de identidades en Active Directory Domain Services (AD DS) y su extensión hacia la nube corporativa con Microsoft Entra ID.
 
-El objetivo de este laboratorio es diseñar, desplegar y validar una arquitectura de identidad híbrida de laboratorio sobre Windows Server 2022, automatizar el aprovisionamiento de cuentas y grupos mediante scripts de PowerShell y sincronizar el directorio local con Microsoft Entra ID utilizando Microsoft Entra Connect Sync bajo el modelo de sincronización de hash de contraseñas (Password Hash Synchronization - PHS).
+El objetivo de este laboratorio es diseñar, desplegar y validar una arquitectura de identidad híbrida de laboratorio sobre Windows Server 2022, automatizar el alta de cuentas y su incorporación a un grupo mediante un script de PowerShell y sincronizar el directorio local con Microsoft Entra ID utilizando Microsoft Entra Connect Sync bajo el modelo de sincronización de hash de contraseñas (Password Hash Synchronization - PHS).
 
 El proyecto también documenta la configuración realizada, las decisiones técnicas y las comprobaciones efectuadas durante el despliegue.
 
@@ -19,7 +19,7 @@ El proyecto también documenta la configuración realizada, las decisiones técn
 | Entorno | Componente | Especificaciones | Rol / Función |
 |---|---|---|---|
 | On-premises | MONTEPINAR | Windows Server 2022 Datacenter | Controlador de dominio (`montepinar.local`) |
-| On-premises | Script de PowerShell | Módulo ActiveDirectory | Creación de OUs, usuarios y grupos |
+| On-premises | Script de PowerShell | Módulo ActiveDirectory | Alta de usuarios y asignación a un grupo existente |
 | Híbrido | Microsoft Entra Connect Sync | Versión instalada en el laboratorio | Sincronización de identidades entre el directorio local y la nube |
 | Cloud | Microsoft Entra ID | Tenant de laboratorio (`malastro.onmicrosoft.com`) | Directorio de identidades en la nube |
 
@@ -29,7 +29,7 @@ El proyecto también documenta la configuración realizada, las decisiones técn
 
 Se creó una estructura de Unidades Organizativas (OUs) bajo OU=Montepinar, con las ramas OU=Usuarios y OU=Grupos.
 
-Mediante PowerShell se crearon las cuentas de prueba y el grupo de seguridad Directiva-Montepinar.
+Mediante PowerShell se crearon las cuentas de prueba y se añadieron al grupo de seguridad Directiva-Montepinar.
 
 Se configuró el atributo `userPrincipalName` de las cuentas utilizando el sufijo UPN elegido para el laboratorio, con el objetivo de facilitar su correspondencia con las identidades del entorno cloud.
 
@@ -43,7 +43,7 @@ Se configuró el atributo `userPrincipalName` de las cuentas utilizando el sufij
 
 ### Automatización con PowerShell
 
-El siguiente script automatiza la creación inicial de usuarios y grupos en Active Directory.
+El siguiente script crea dos usuarios en Active Directory y los añade al grupo Directiva-Montepinar. Las unidades organizativas y el grupo deben existir antes de ejecutarlo.
 
 📄 [Ver script de aprovisionamiento](./Script-Aprovisionamiento.ps1)
 
