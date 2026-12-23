@@ -7,12 +7,12 @@ $Password = Read-Host "Introduce la contraseña temporal para los usuarios" -AsS
 New-ADUser -Name "Antonio Recio" -GivenName "Antonio" -Surname "Recio" `
     -SamAccountName "arecio" -UserPrincipalName "arecio@$UPNSuffix" `
     -Path "OU=Usuarios,OU=Montepinar,DC=montepinar,DC=local" `
-    -AccountPassword $Password -Enabled $true -PasswordNeverExpires $true
+    -AccountPassword $Password -Enabled $true
 
 New-ADUser -Name "Enrique Pastor" -GivenName "Enrique" -Surname "Pastor" `
     -SamAccountName "epastor" -UserPrincipalName "epastor@$UPNSuffix" `
     -Path "OU=Usuarios,OU=Montepinar,DC=montepinar,DC=local" `
-    -AccountPassword $Password -Enabled $true -PasswordNeverExpires $true
+    -AccountPassword $Password -Enabled $true
 
 # 3. Añadir miembros al grupo de seguridad
 Add-ADGroupMember -Identity "Directiva-Montepinar" -Members "arecio", "epastor"

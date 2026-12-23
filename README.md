@@ -1,5 +1,12 @@
 # Lab_01: Despliegue de Identidad Híbrida: Windows Server 2022 AD DS & Microsoft Entra ID
 
+## Resumen
+
+- **Problema:** Las cuentas se gestionaban a mano y sin un directorio central.
+- **Solución:** Active Directory en Windows Server 2022, sincronizado con Microsoft Entra ID mediante Entra Connect (Password Hash Sync) y filtrado por unidad organizativa.
+- **Resultado:** Los usuarios y el grupo creados en Active Directory aparecen sincronizados en Entra ID.
+- **Límites:** Entorno de laboratorio con un solo controlador de dominio. El script no comprueba errores ni cuentas que ya existan.
+
 ## 1. Descripción del proyecto
 Tras asumir la presidencia de la comunidad con mano de hierro, Antonio Recio descubre que la gestión de vecinos, empleados de Mariscos Recio y personal de mantenimiento se lleva en notas adhesivas pegadas en la garita de Coque y servilletas del Max & Henry. Ante este descontrol operativo —y con las sospechas permanentes sobre las actividades del moroso del 2º C—, la junta directiva aprueba la modernización urgente de la infraestructura tecnológica mediante la centralización de identidades en Active Directory Domain Services (AD DS) y su extensión hacia la nube corporativa con Microsoft Entra ID.
 
